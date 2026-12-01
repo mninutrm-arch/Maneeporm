@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>สถานที่ท่องเที่ยว | เที่ยวบ้านเรา</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --purple: #704b91;
+      --purple-dark: #62427d;
+      --purple-light: #eadcf7;
+      --lavender: #f5edfc;
+      --accent: #9673b9;
+    }
+    body {
+      font-family: Tahoma, sans-serif;
+      background: var(--lavender);
+      color: var(--purple-dark);
+      line-height: 1.7;
+    }
+    .site-header {
+      background: linear-gradient(135deg, #eadcf7, #d9c4ef);
+      color: var(--purple-dark);
+    }
+    .navbar {
+      background: #d9c4ef;
+    }
+    .navbar .nav-link {
+      color: var(--purple-dark);
+      font-weight: 600;
+      border-radius: .5rem;
+      margin: 0 .15rem;
+    }
+    .navbar .nav-link:hover,
+    .navbar .nav-link.active {
+      background: var(--accent);
+      color: white;
+    }
+    .hero {
+      background: linear-gradient(120deg, rgba(98,66,125,.88), rgba(150,115,185,.78)),
+        url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1600&q=80") center/cover;
+      color: white;
+      border-radius: 1.25rem;
+      padding: 4rem 1.5rem;
+      text-align: center;
+      margin-top: 1.5rem;
+    }
+    .search-box, .district-card {
+      border: 0;
+      border-radius: 1rem;
+      box-shadow: 0 4px 18px rgba(98,66,125,.10);
+    }
+    .district-card {
+      height: 100%;
+      transition: transform .2s ease, box-shadow .2s ease;
+      overflow: hidden;
+    }
+    .district-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 9px 24px rgba(98,66,125,.17);
+    }
+    .district-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.6rem;
+      height: 2.6rem;
+      border-radius: 50%;
+      background: var(--purple-light);
+      color: var(--purple);
+      font-weight: bold;
+    }
+    .district-card h2 {
+      color: var(--purple);
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+    .attraction-label {
+      color: #80609f;
+      font-weight: 700;
+      font-size: .9rem;
+    }
+    .btn-purple {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+    }
+    .btn-purple:hover {
+      background: #80609f;
+      border-color: #80609f;
+      color: white;
+    }
+    footer {
+      background: var(--purple-light);
+      color: var(--purple-dark);
+    }
+    #noResult { display: none; }
+  </style>
+</head>
+<body>
+
+  <header class="site-header text-center py-3">
+    <h1 class="h2 fw-bold mb-1">เที่ยวบ้านเรา</h1>
+    <p class="mb-0">ค้นพบสถานที่ท่องเที่ยว จังหวัดประจวบคีรีขันธ์</p>
+  </header>
+
+  <nav class="navbar navbar-expand-lg sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" style="color:#62427d" href="index.html">เที่ยวบ้านเรา</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+        aria-controls="mainNav" aria-expanded="false" aria-label="เปิดเมนู">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">หน้าแรก</a></li>
+          <li class="nav-item"><a class="nav-link active" href="places.html">ที่เที่ยว</a></li>
+          <li class="nav-item"><a class="nav-link" href="food.html">อาหาร</a></li>
+          <li class="nav-item"><a class="nav-link" href="plan.html">วางแผนเที่ยว</a></li>
+          <li class="nav-item"><a class="nav-link" href="travel.html">ข้อมูลการเดินทาง</a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html">เข้าสู่ระบบ</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container pb-5">
+    <section class="hero">
+      <h2 class="display-5 fw-bold">สถานที่ท่องเที่ยว 8 อำเภอ</h2>
+      <p class="lead mb-0">เลือกค้นหาอำเภอ แล้วออกไปสัมผัสเสน่ห์ของประจวบคีรีขันธ์</p>
+    </section>
+
+    <section class="search-box bg-white p-4 p-md-5 mt-4" aria-label="ค้นหาอำเภอ">
+      <div class="text-center mb-3">
+        <h2 class="h3 fw-bold">ค้นหาอำเภอที่ต้องการ</h2>
+        <p class="text-secondary mb-0">พิมพ์ชื่ออำเภอ เช่น หัวหิน กุยบุรี หรือบางสะพาน</p>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <label for="districtSearch" class="form-label fw-semibold">ชื่ออำเภอ</label>
+          <div class="input-group input-group-lg">
+            <span class="input-group-text bg-white">🔎</span>
+            <input type="search" class="form-control" id="districtSearch"
+              placeholder="พิมพ์ชื่ออำเภอที่ต้องการค้นหา..." autocomplete="off">
+            <button class="btn btn-purple" type="button" id="clearSearch">ล้าง</button>
+          </div>
+          <div class="form-text mt-2">ค้นหาได้ทั้งคำว่า “หัวหิน” และ “อำเภอหัวหิน”</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-5 mb-3">
+      <h2 class="h3 fw-bold mb-0">เลือกอำเภอเพื่อชมสถานที่ท่องเที่ยว</h2>
+      <span class="badge rounded-pill text-bg-light border px-3 py-2" id="resultCount">พบ 8 อำเภอ</span>
+    </div>
+
+    <div class="row g-4" id="districtList">
+  
+<div class="col-md-6 col-lg-4 district-item"
+     data-search="อำเภอเมืองประจวบคีรีขันธ์">
+  <article class="card district-card">
+
+    <img src="images/mueang-prachuap.jpg"
+         alt="ชมวิวทะเลและบรรยากาศเมืองชายฝั่งที่เงียบสงบ"
+         class="card-img-top"
+         style="height:190px; object-fit:cover;">
+
+    <div class="card-body p-4">
+      <div class="district-number mb-3">2</div>
+
+      <h2>อำเภอเมืองประจวบคีรีขันธ์</h2>
+
+      <p>ชมวิวทะเลและบรรยากาศเมืองชายฝั่งที่เงียบสงบ</p>
+
+      <div class="attraction-label">สถานที่แนะนำ</div>
+
+      <p class="mb-3">
+ อ่าวมะนาว · เขาช่องกระจก · ศาลหลักเมือง
+      </p>
+
+      <a class="btn btn-purple"
+         target="_blank"
+         href="https://www.google.com/maps/search/?api=1&query=สถานที่ท่องเที่ยว+อำเภอเมืองประจวบคีรีขันธ์ดูแผนที่">
+        ดูแผนที่
+      </a>
+    </div>
+  </article>
+</div>
+
+<div class="col-md-6 col-lg-4 district-item"
+     data-search="กุยบุรี">
+  <article class="card district-card">
+
+    <img src="images/kui-buri.png"
+         alt="อุทยานแห่งชาติกุยบุรีและช้างป่า"
+         class="card-img-top"
+         style="height:190px; object-fit:cover;">
+
+    <div class="card-body p-4">
+      <div class="district-number mb-3">2</div>
+
+      <h2>อำเภอกุยบุรี</h2>
+
+      <p>สัมผัสธรรมชาติและเรียนรู้เรื่องสัตว์ป่าในพื้นที่อนุรักษ์</p>
+
+      <div class="attraction-label">สถานที่แนะนำ</div>
+
+      <p class="mb-3">
+        อุทยานแห่งชาติกุยบุรี · จุดชมช้างป่า
+      </p>
+
+      <a class="btn btn-purple"
+         target="_blank"
+         href="https://www.google.com/maps/search/?api=1&query=อุทยานแห่งชาติกุยบุรี">
+        ดูแผนที่
+      </a>
+    </div>
+  </article>
+</div>
+      <div class="col-md-6 col-lg-4 district-item" data-search="ทับสะแก">
+        <article class="card district-card">
+          <div class="card-body p-4">
+            <div class="district-number mb-3">3</div>
+            <h2>อำเภอทับสะแก</h2>
+            <p>พักผ่อนริมทะเลและชมธรรมชาติในบรรยากาศสบาย ๆ</p>
+            <div class="attraction-label">สถานที่แนะนำ</div>
+            <p class="mb-3">หาดทับสะแก · ชายหาดและชุมชนริมทะเล</p>
+            <a class="btn btn-purple" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=สถานที่ท่องเที่ยว+อำเภอทับสะแก">ดูแผนที่</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-lg-4 district-item" data-search="บางสะพาน">
+        <article class="card district-card">
+          <div class="card-body p-4">
+            <div class="district-number mb-3">4</div>
+            <h2>อำเภอบางสะพาน</h2>
+            <p>เที่ยวทะเลสวยและชมวิวชายฝั่งอ่าวไทย</p>
+            <div class="attraction-label">สถานที่แนะนำ</div>
+            <p class="mb-3">หาดบ้านกรูด · วัดทางสาย · เขาธงชัย</p>
+            <a class="btn btn-purple" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=สถานที่ท่องเที่ยว+อำเภอบางสะพาน">ดูแผนที่</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-lg-4 district-item" data-search="บางสะพานน้อย">
+        <article class="card district-card">
+          <div class="card-body p-4">
+            <div class="district-number mb-3">5</div>
+            <h2>อำเภอบางสะพานน้อย</h2>
+            <p>เหมาะสำหรับผู้ที่ชอบทะเล น้ำใส และกิจกรรมทางทะเล</p>
+            <div class="attraction-label">สถานที่แนะนำ</div>
+            <p class="mb-3">เกาะทะลุ · ชายหาดบางเบิด</p>
+            <a class="btn btn-purple" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=สถานที่ท่องเที่ยว+อำเภอบางสะพานน้อย">ดูแผนที่</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-lg-4 district-item" data-search="ปราณบุรี">
+        <article class="card district-card">
+          <div class="card-body p-4">
+            <div class="district-number mb-3">6</div>
+            <h2>อำเภอปราณบุรี</h2>
+            <p>เที่ยวป่าชายเลน ชายหาด และชุมชนริมทะเล</p>
+            <div class="attraction-label">สถานที่แนะนำ</div>
+            <p class="mb-3">วนอุทยานปราณบุรี · ปากน้ำปราณ · หาดปราณบุรี</p>
+            <a class="btn btn-purple" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=สถานที่ท่องเที่ยว+อำเภอปราณบุรี">ดูแผนที่</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-lg-4 district-item" data-search="หัวหิน">
+        <article class="card district-card">
+          <div class="card-body p-4">
+            <div class="district-number mb-3">7</div>
+            <h2>อำเภอหัวหิน</h2>
+            <p>เมืองท่องเที่ยวยอดนิยม มีชายหาด ตลาด และสถานที่ถ่ายรูป</p>
+            <div class="attraction-label">สถานที่แนะนำ</div>
+            <p class="mb-3">หาดหัวหิน · สถานีรถไฟหัวหิน · เขาตะเกียบ</p>
+            <a class="btn btn-purple" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=สถานที่ท่องเที่ยว+อำเภอหัวหิน">ดูแผนที่</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-lg-4 district-item" data-search="สามร้อยยอด">
+        <article class="card district-card">
+          <div class="card-body p-4">
+            <div class="district-number mb-3">8</div>
+            <h2>อำเภอสามร้อยยอด</h2>
+            <p>ชมภูเขาหินปูน ถ้ำ และพื้นที่ธรรมชาติที่สวยงาม</p>
+            <div class="attraction-label">สถานที่แนะนำ</div>
+            <p class="mb-3">อุทยานแห่งชาติเขาสามร้อยยอด · ถ้ำพระยานคร</p>
+            <a class="btn btn-purple" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=สถานที่ท่องเที่ยว+อำเภอสามร้อยยอด">ดูแผนที่</a>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="alert alert-warning text-center mt-4" id="noResult" role="status">
+      ไม่พบอำเภอที่ค้นหา กรุณาลองพิมพ์ชื่ออำเภออีกครั้ง
+    </div>
+
+    <div class="text-center mt-5">
+      <a href="index.html" class="btn btn-outline-secondary me-2">กลับหน้าหลัก</a>
+      <a href="plan.html" class="btn btn-purple">ไปวางแผนเที่ยว</a>
+    </div>
+  </main>
+
+  <footer class="text-center py-4 mt-4">
+    <p class="mb-1 fw-bold">เที่ยวบ้านเรา | จังหวัดประจวบคีรีขันธ์</p>
+    <p class="mb-0">จัดทำโดย น.ส.มณีพร มณีนุตร</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const searchInput = document.getElementById("districtSearch");
+    const districtItems = document.querySelectorAll(".district-item");
+    const resultCount = document.getElementById("resultCount");
+    const noResult = document.getElementById("noResult");
+    const clearButton = document.getElementById("clearSearch");
+
+    function searchDistrict() {
+      const keyword = searchInput.value.trim().toLowerCase();
+      let foundCount = 0;
+
+      districtItems.forEach((item) => {
+        const searchableText = (item.innerText + " " + item.dataset.search).toLowerCase();
+        const isMatch = searchableText.includes(keyword);
+        item.classList.toggle("d-none", !isMatch);
+        if (isMatch) foundCount++;
+      });
+
+      resultCount.textContent = `พบ ${foundCount} อำเภอ`;
+      noResult.style.display = foundCount === 0 ? "block" : "none";
+    }
+
+    searchInput.addEventListener("input", searchDistrict);
+    clearButton.addEventListener("click", () => {
+      searchInput.value = "";
+      searchDistrict();
+      searchInput.focus();
+    });
+  </script>
+</body>
+</html>
